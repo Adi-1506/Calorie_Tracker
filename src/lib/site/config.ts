@@ -57,11 +57,11 @@ export const FAQS = [
   },
   {
     q: "What happens to my data?",
-    a: "Your food logs and body data are private to your account. Weight and measurements are encrypted before they're stored, progress photos are private, and we never sell your data. You can download everything or delete your account at any time.",
+    a: "Your food logs and body data are private to your account. Weight and measurements are encrypted before they're stored, progress photos are private, and we never sell your data. Export food logs, weight and measurements as CSV, get a 30-day nutrition and weight PDF, or delete your account in Settings.",
   },
   {
     q: "Does it work offline?",
-    a: "Partly. Install Kalo on your phone and you can quick-add food and water with no connection; it's saved on your device and added to your log when you're back online. Searching foods, scanning barcodes and AI features need a connection.",
+    a: "Partly. Install Kalo on your phone and you can quick-add food and water with no connection; it's saved on your device and added to your log when you're back online. Searching foods and looking up barcodes need a connection.",
   },
   {
     q: "Which devices can I use?",

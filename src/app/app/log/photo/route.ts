@@ -14,12 +14,12 @@ const json = (status: number, error: string) => Response.json({ error }, { statu
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request.headers)) return json(403, "Forbidden");
+  if (!aiConfigured()) return json(503, "AI features are unavailable.");
   const length = Number(request.headers.get("content-length"));
   if (!length || length > MAX_UPLOAD_BYTES + 64 * 1024) return json(413, "Photos can be up to 5 MB.");
 
   const { user, supabase } = await getApiUser();
   if (!user) return json(401, "Please log in again.");
-  if (!aiConfigured()) return json(503, "AI features aren't set up on this site yet.");
   if (!(await rateLimitUser("photoUpload", user.id))) return json(429, "You've uploaded a lot of photos. Please try again later.");
 
   let form: FormData;

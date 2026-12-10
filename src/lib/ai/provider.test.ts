@@ -12,6 +12,7 @@ async function load(env: Record<string, string | undefined>) {
 }
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   delete process.env.GEMINI_API_KEY;
   delete process.env.GEMINI_MODEL;
 });
@@ -20,6 +21,16 @@ const ok = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
 const req = { system: "sys", messages: [{ role: "user" as const, parts: [{ text: "hi" }] }], maxOutputTokens: 100 };
 
 describe("AI provider (Gemini)", () => {
+  it("blocks outbound requests in a production build even with a key", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    const { generate, aiConfigured } = await load({ GEMINI_API_KEY: "configured-for-test" });
+    const fetchMock = vi.fn();
+
+    expect(aiConfigured()).toBe(false);
+    await expect(generate(req, fetchMock)).rejects.toMatchObject({ kind: "not_configured" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("refuses when no key is configured", async () => {
     const { generate, aiConfigured } = await load({ GEMINI_API_KEY: undefined });
     expect(aiConfigured()).toBe(false);

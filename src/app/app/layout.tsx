@@ -3,6 +3,7 @@ import { logout } from "@/app/(auth)/actions";
 import { MotionProvider } from "@/components/app/motion-provider";
 import { NavLinks } from "@/components/app/nav-links";
 import { OfflineSync } from "@/components/pwa/offline-sync";
+import { aiConfigured } from "@/lib/ai/provider";
 import { getNonce } from "@/lib/nonce";
 
 export default async function AppLayout({ children }: LayoutProps<"/app">) {
@@ -18,7 +19,7 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
           </Link>
         </div>
         <nav aria-label="Main" className="mt-3 flex flex-wrap items-center gap-1">
-          <NavLinks />
+          <NavLinks showCoach={aiConfigured()} />
           <Link href="/app/settings" className="ml-auto flex min-h-10 items-center rounded-full px-3 text-sm font-medium text-muted hover:text-ink">
             Settings
           </Link>

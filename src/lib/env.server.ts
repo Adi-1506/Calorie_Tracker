@@ -12,10 +12,10 @@ const serverSchema = z.object({
   // data still work; healthDataKey() throws when it's missing.
   healthDataEncryptionKey: z.string().optional(),
   usdaApiKey: z.string().min(1).optional(),
-  // AI features (step 3d). Without a key the photo and coach features say they aren't set up.
+  // Optional AI configuration for local development and tests.
   geminiApiKey: z.string().min(1).optional(),
   geminiModel: z.string().regex(/^[a-z0-9.-]{1,64}$/).optional(),
-  // Test-only override so browser tests can point at a local fake. Ignored in production.
+  // Test-only override so browser tests can point at a local fake.
   geminiBaseUrl: z.url().optional(),
 });
 
@@ -32,9 +32,9 @@ export function serverEnv(): ServerEnv {
       ipHashSalt: process.env.IP_HASH_SALT,
       healthDataEncryptionKey: process.env.HEALTH_DATA_ENCRYPTION_KEY || undefined,
       usdaApiKey: process.env.USDA_API_KEY || undefined,
-      geminiApiKey: process.env.GEMINI_API_KEY || undefined,
-      geminiModel: process.env.GEMINI_MODEL || undefined,
-      geminiBaseUrl: process.env.NODE_ENV === "production" ? undefined : process.env.GEMINI_BASE_URL || undefined,
+      geminiApiKey: isProduction ? undefined : process.env.GEMINI_API_KEY || undefined,
+      geminiModel: isProduction ? undefined : process.env.GEMINI_MODEL || undefined,
+      geminiBaseUrl: isProduction ? undefined : process.env.GEMINI_BASE_URL || undefined,
     },
     {
       supabaseServiceRoleKey: "SUPABASE_SERVICE_ROLE_KEY",

@@ -38,13 +38,11 @@ export function MealPhoto({
   meal,
   date,
   consented,
-  configured,
   hideNumbers,
 }: {
   meal: string;
   date: string;
   consented: boolean;
-  configured: boolean;
   hideNumbers: boolean;
 }) {
   const router = useRouter();
@@ -59,10 +57,6 @@ export function MealPhoto({
 
   function start() {
     setError(null);
-    if (!configured) {
-      setError("AI features aren't set up on this site yet.");
-      return;
-    }
     if (hasConsent) input.current?.click();
     else setAsking(true);
   }

@@ -19,7 +19,6 @@ const FREE = [
   "Calorie, macro and water targets",
   "Weight, measurements and private photos",
   "Fasting timer, streaks and badges",
-  "Meal photos and AI coach (daily limits)",
   "CSV and PDF export",
 ];
 
@@ -56,7 +55,7 @@ export default function PricingPage() {
           </h2>
           <p className="text-muted">Not available yet.</p>
           <p className="text-sm">
-            We may add an optional paid plan later for extras like higher AI limits. Basic logging and barcode scanning will always stay free, and
+            We may add an optional paid plan later. Basic logging and barcode scanning will always stay free, and
             we&apos;ll never move features you already use behind a paywall.
           </p>
           <p className="text-sm">
