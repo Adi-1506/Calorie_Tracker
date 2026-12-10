@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage href="/terms" title="Terms & Conditions" updated="2026-10-04">
+    <LegalPage href="/terms" title="Terms & Conditions" updated="2026-12-10">
       <p>
         These terms are the agreement between you and {SITE.name} when you use our website and app. By creating an account you agree to them,
         along with our <Link href="/privacy">Privacy Policy</Link> and <Link href="/cookies">Cookie Policy</Link>.
@@ -19,7 +19,7 @@ export default function TermsPage() {
 
       <h2>1. Not medical advice</h2>
       <p>
-        Kalo gives estimates for general wellness. Calorie and nutrient figures, targets, AI suggestions and coach replies can be wrong and are
+        Kalo gives estimates for general wellness. Calorie and nutrient figures and targets can be wrong and are
         not medical, nutritional or psychological advice. Talk to a doctor or registered dietitian before changing your diet if you have a
         medical condition, are pregnant or breastfeeding, take medication, or have a history of disordered eating. If you&apos;re struggling, see
         our <Link href="/support">support resources</Link>.
@@ -41,7 +41,7 @@ export default function TermsPage() {
       <p>Don&apos;t:</p>
       <ul>
         <li>break the law or anyone&apos;s rights using Kalo;</li>
-        <li>try to access other people&apos;s data, probe or overload our systems, or get around rate limits, bot checks or AI limits;</li>
+        <li>try to access other people&apos;s data, probe or overload our systems, or get around rate limits or bot checks;</li>
         <li>scrape the service, or resell or copy it;</li>
         <li>upload anything illegal, harmful, or that you don&apos;t have the right to share;</li>
         <li>post fake, paid-for or misleading reviews.</li>
@@ -55,8 +55,7 @@ export default function TermsPage() {
 
       <h2>6. AI features</h2>
       <p>
-        Meal photos and the coach are optional and use a third-party AI provider, as explained in the Privacy Policy. AI answers can be wrong:
-        always check the foods and portions before you log them. We set daily limits so the service stays available for everyone.
+        Meal photo recognition and the coach are disabled during the public beta. See the <Link href="/privacy">Privacy Policy</Link> for details.
       </p>
 
       <h2>7. Third-party food data</h2>

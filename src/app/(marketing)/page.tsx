@@ -8,7 +8,7 @@ import { getPublishedReviews } from "@/lib/site/reviews";
 
 export const metadata: Metadata = {
   title: "Kalo: free calorie and macro tracker for any food",
-  description: "Track calories, macros and nutrients for home-cooked dishes, restaurant meals and packaged food. Barcode scanner, recipes, meal photos. Free.",
+  description: "Track calories, macros and nutrients for home-cooked dishes, restaurant meals and packaged food. Log with barcode scanning, recipes and quick add.",
   alternates: { canonical: "/" },
   openGraph: { title: "Kalo: free calorie and macro tracker for any food", url: "/" },
 };
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const FEATURES = [
   { title: "Any food, any cuisine", text: "Search Open Food Facts, USDA and our own catalogue, or add your own dish in seconds." },
   { title: "Barcode scanner", text: "Point your camera at a packet and the nutrition fills in." },
-  { title: "Snap your meal", text: "Take a photo and AI suggests the foods and portions. You confirm before anything is logged." },
+  { title: "Quick-add calories", text: "Enter calories directly when you already know the number." },
   { title: "Recipes that add up", text: "Build a recipe once or import it from a link, then log a serving whenever you cook it." },
   { title: "Targets that adapt", text: "Calorie and macro targets from your body and goal, with a weekly check-in based on your real trend." },
   { title: "Progress that stays private", text: "Weight, measurements and photos, encrypted and visible only to you. Export any time." },
@@ -24,7 +24,7 @@ const FEATURES = [
 
 const STEPS = [
   { n: "1", title: "Tell us about you", text: "Height, weight, activity and goal. We suggest targets; you can change them." },
-  { n: "2", title: "Log what you eat", text: "Search, scan, snap or quick-add. Recent foods and favourites are one tap away." },
+  { n: "2", title: "Log what you eat", text: "Search, scan or quick-add. Recent foods and favourites are one tap away." },
   { n: "3", title: "Watch the plate fill", text: "Rings for calories and macros, streaks for consistency, and trends over weeks." },
 ];
 

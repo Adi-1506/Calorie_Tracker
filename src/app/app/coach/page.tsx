@@ -11,9 +11,9 @@ export const metadata: Metadata = { title: "Coach | Kalo", robots: { index: fals
 
 export default async function CoachPage() {
   const { user, supabase } = await requireUser();
+  if (!aiConfigured()) redirect("/app");
   const profile = await getProfile(supabase, user.id);
   if (!profile?.onboarding_completed_at) redirect("/app/onboarding");
-  const configured = aiConfigured();
 
   return (
     <>
@@ -21,15 +21,11 @@ export default async function CoachPage() {
         <h1 className="font-display text-[1.75rem] font-bold tracking-tight">Coach</h1>
         <p className="text-sm text-muted">Ask about today&apos;s food, meal ideas or what fits your remaining targets.</p>
       </div>
-      {configured ? (
-        <CoachChat
-          consented={Boolean(profile.ai_consent_at)}
-          remaining={await aiRemaining(user.id, "coach")}
-          dailyLimit={AI_DAILY_LIMITS.coach}
-        />
-      ) : (
-        <p className="notice notice-warn">AI features aren&apos;t set up on this site yet.</p>
-      )}
+      <CoachChat
+        consented={Boolean(profile.ai_consent_at)}
+        remaining={await aiRemaining(user.id, "coach")}
+        dailyLimit={AI_DAILY_LIMITS.coach}
+      />
     </>
   );
 }

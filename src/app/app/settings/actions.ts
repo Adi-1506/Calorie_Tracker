@@ -29,6 +29,20 @@ async function passwordMatches(email: string, password: string) {
   return !error;
 }
 
+async function deleteProgressPhotos(admin: ReturnType<typeof createAdminClient>, userId: string) {
+  const photos = admin.storage.from("progress-photos");
+  // List the bucket directly so retries also find files without a database row.
+  // Always list from the start because each batch shrinks the folder.
+  for (;;) {
+    const { data, error } = await photos.list(userId, { limit: 100 });
+    if (error) return false;
+    if (!data.length) return true;
+
+    const removed = await photos.remove(data.map(({ name }) => `${userId}/${name}`));
+    if (removed.error || !removed.data.length) return false;
+  }
+}
+
 /**
  * Account deletion (GDPR / DPDP right to erasure). Re-checks the password,
  * removes stored photos, then deletes the auth user; every table with user
@@ -49,17 +63,26 @@ export async function deleteAccount(_prev: FormState, formData: FormData): Promi
   }
 
   const admin = createAdminClient();
-  // Storage objects don't cascade, so remove them first.
-  const { data: photos } = await admin.from("progress_photos").select("storage_path").eq("user_id", user.id);
-  const paths = (photos ?? []).map((p) => p.storage_path);
-  if (paths.length) await admin.storage.from("progress-photos").remove(paths);
+  const deleteFailed: FormState = {
+    status: "error",
+    message: "We couldn't finish deleting your account. Please try again, or contact us for help.",
+  };
+  if (!(await deleteProgressPhotos(admin, user.id))) {
+    await audit("account_delete_failed", { userId: user.id, ipHash, metadata: { reason: "photo_cleanup" } });
+    return deleteFailed;
+  }
+
   // Recipe ingredients block deleting foods they use, so drop the recipes before the foods go.
-  await admin.from("recipes").delete().eq("user_id", user.id);
+  const { error: recipeError } = await admin.from("recipes").delete().eq("user_id", user.id);
+  if (recipeError) {
+    await audit("account_delete_failed", { userId: user.id, ipHash, metadata: { reason: "recipe_cleanup" } });
+    return deleteFailed;
+  }
 
   const { error } = await admin.auth.admin.deleteUser(user.id);
   if (error) {
     await audit("account_delete_failed", { userId: user.id, ipHash, metadata: { reason: "delete" } });
-    return { status: "error", message: "We couldn't delete your account. Please try again, or contact us and we'll do it for you." };
+    return deleteFailed;
   }
   await audit("account_deleted", { userId: user.id, ipHash });
   await supabase.auth.signOut({ scope: "local" });

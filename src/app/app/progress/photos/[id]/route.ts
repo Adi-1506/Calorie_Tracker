@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 // Serves one progress photo to its owner. The row is read with the user's own
 // client, so RLS decides ownership; only then does the service role fetch the
-// file. Nothing is cached by shared caches.
+// file. Don't cache it, even on a shared device.
 
 export async function GET(_request: Request, { params }: RouteContext<"/app/progress/photos/[id]">) {
   const { id } = await params;
@@ -21,7 +21,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/app/prog
   return new Response(file.data, {
     headers: {
       "Content-Type": "image/webp",
-      "Cache-Control": "private, max-age=300",
+      "Cache-Control": "private, no-store",
       "Content-Disposition": "inline",
       "X-Content-Type-Options": "nosniff",
     },

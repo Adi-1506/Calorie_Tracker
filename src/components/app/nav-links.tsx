@@ -12,11 +12,11 @@ const NAV = [
   { href: "/app/targets", label: "Targets" },
 ] as const;
 
-export function NavLinks() {
+export function NavLinks({ showCoach }: { showCoach: boolean }) {
   const pathname = usePathname();
   return (
     <>
-      {NAV.map((item) => {
+      {NAV.filter((item) => showCoach || item.href !== "/app/coach").map((item) => {
         const active = item.href === "/app" ? pathname === "/app" : pathname.startsWith(item.href);
         return (
           <Link

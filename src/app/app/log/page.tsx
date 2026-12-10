@@ -154,12 +154,11 @@ export default async function LogPage({ searchParams }: PageProps<"/app/log">) {
         <BarcodeScanner meal={meal} date={date} />
       </div>
 
-      {!query.success && (
+      {!query.success && aiConfigured() && (
         <MealPhoto
           meal={meal}
           date={date}
           consented={Boolean(profile.ai_consent_at)}
-          configured={aiConfigured()}
           hideNumbers={profile.hide_numbers}
         />
       )}

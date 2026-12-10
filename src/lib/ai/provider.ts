@@ -1,5 +1,5 @@
 import "server-only";
-import { serverEnv } from "@/lib/env.server";
+import { isProduction, serverEnv } from "@/lib/env.server";
 
 // The one place that talks to an AI provider (security items 35-37). Swapping
 // to a paid tier or another provider means changing only this file.
@@ -32,7 +32,12 @@ const DEFAULT_BASE = "https://generativelanguage.googleapis.com";
 const TIMEOUT_MS = 30_000;
 
 export function aiConfigured() {
-  return Boolean(serverEnv().geminiApiKey);
+  return Boolean(geminiConfig()?.geminiApiKey);
+}
+
+function geminiConfig() {
+  // Hosted builds, including previews, keep AI disabled throughout the public beta.
+  return isProduction ? undefined : serverEnv();
 }
 
 type GeminiResponse = {
@@ -72,8 +77,8 @@ export function fromGeminiResponse(data: GeminiResponse): AiResult {
 }
 
 export async function generate(req: AiRequest, fetchImpl: typeof fetch = fetch): Promise<AiResult> {
-  const env = serverEnv();
-  if (!env.geminiApiKey) throw new AiError("not_configured");
+  const env = geminiConfig();
+  if (!env?.geminiApiKey) throw new AiError("not_configured");
   const base = env.geminiBaseUrl ?? DEFAULT_BASE;
   // A model set explicitly is used alone; the default falls back to a lighter one when busy.
   const models = env.geminiModel ? [env.geminiModel] : [DEFAULT_MODEL, FALLBACK_MODEL];

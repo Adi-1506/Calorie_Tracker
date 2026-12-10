@@ -13,12 +13,12 @@ const json = (status: number, error: string) => Response.json({ error }, { statu
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request.headers)) return json(403, "Forbidden");
+  if (!aiConfigured()) return json(503, "AI features are unavailable.");
   const length = Number(request.headers.get("content-length"));
   if (!length || length > 32 * 1024) return json(413, "That conversation is too long. Start a new one.");
 
   const { user, supabase } = await getApiUser();
   if (!user) return json(401, "Please log in again.");
-  if (!aiConfigured()) return json(503, "AI features aren't set up on this site yet.");
 
   let body: unknown;
   try {

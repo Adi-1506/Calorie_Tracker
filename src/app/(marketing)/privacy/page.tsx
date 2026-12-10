@@ -4,13 +4,13 @@ import { CONTACT, SITE } from "@/lib/site/config";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Kalo",
-  description: "What Kalo collects, why, who processes it (including Google's Gemini AI), how long we keep it, and how to export or delete your data.",
+  description: "What Kalo collects, who processes it, how long we keep it, and how to export logs or delete your account.",
   alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage href="/privacy" title="Privacy Policy" updated="2026-10-04">
+    <LegalPage href="/privacy" title="Privacy Policy" updated="2026-12-10">
       <p>
         This policy explains what personal data {SITE.name} (&quot;we&quot;, &quot;us&quot;) collects when you use the website and app, why we
         collect it, who we share it with, and the choices you have. We wrote it to be read, not skimmed past. If anything is unclear,{" "}
@@ -23,10 +23,10 @@ export default function PrivacyPage() {
         <li>Weight and body measurements are encrypted before they are stored. Progress photos are private to you.</li>
         <li>We never sell your data and don&apos;t show ads.</li>
         <li>
-          Meal photos and coach messages are sent to Google&apos;s Gemini AI only if you agree, and Google may use them to improve its products.
+          AI meal photo recognition and the coach are disabled during the public beta.
         </li>
         <li>Analytics cookies are only used if you allow them.</li>
-        <li>You can download your data or delete your account whenever you like.</li>
+        <li>You can export food, weight and measurement logs or delete your account.</li>
       </ul>
 
       <h2>What we collect</h2>
@@ -55,10 +55,6 @@ export default function PrivacyPage() {
             <td>To make logging faster and show your progress.</td>
           </tr>
           <tr>
-            <td>Meal photos and AI coach messages</td>
-            <td>To recognise foods and answer your questions, only after you agree in the AI pop-up (see below).</td>
-          </tr>
-          <tr>
             <td>Reviews you choose to write</td>
             <td>To show real reviews from real users after moderation.</td>
           </tr>
@@ -80,33 +76,26 @@ export default function PrivacyPage() {
       <h2>Legal basis and consent</h2>
       <p>
         We process your account and logging data to provide the service you signed up for. We process health data on the basis of the explicit
-        consent you give at signup, and AI features and analytics only on the basis of the separate consent you give for each. You can withdraw
-        consent at any time: turn off AI features in Settings, change cookie choices from the link in the footer, or delete your account.
-        Withdrawing doesn&apos;t affect processing that already happened.
+        consent you give at signup. Analytics uses separate consent. To withdraw analytics consent, change your cookie choices in the footer.
+        You can stop health data collection by deleting your account in Settings. Withdrawal applies to future processing.
       </p>
 
-      <h2>AI features (Google Gemini)</h2>
+      <h2>AI during the public beta</h2>
       <p>
-        Meal-photo recognition and the AI coach use Google&apos;s Gemini API. Before you first use either, we ask for your permission. If you
-        agree:
+        Meal photo recognition and the coach are disabled. Kalo does not send photos, messages or nutrition logs to Gemini during the public beta.
       </p>
-      <ul>
-        <li>The photo you take, or the messages you type, are sent to Google along with a short summary of your day (targets, totals and the names of foods you logged).</li>
-        <li>We never send your name, email address, date of birth or account ID. Email addresses and phone numbers you type into the coach are removed before sending.</li>
-        <li>Photos are shrunk and re-encoded first, which removes location and camera details. We don&apos;t store meal photos, and coach chats are not saved.</li>
-        <li>
-          We currently use Gemini&apos;s free tier, under which <strong>Google may use this data to improve its products</strong>, and people at
-          Google may review it. Don&apos;t include anything in photos or messages you wouldn&apos;t want Google to see.
-        </li>
-      </ul>
-      <p>You can turn AI features off in Settings at any time; the AI features then stop working until you agree again.</p>
+      <p>
+        If you used these features before the beta, the meal photo feature used Gemini to recognise food and the coach sent your messages
+        with a summary of that day&apos;s food and targets. Google may use previously submitted content to improve its services.
+        You can revoke your previous AI consent in Settings.
+      </p>
 
       <h2>Who we share data with</h2>
       <p>We use these service providers to run Kalo. They process data on our behalf and only for these purposes:</p>
       <ul>
         <li><strong>Supabase</strong>: database, sign-in and private file storage. Our project is hosted in Mumbai, India.</li>
         <li><strong>Vercel</strong>: website hosting.</li>
-        <li><strong>Google</strong>: Gemini AI (only with your AI consent) and Google Analytics (only with your cookie consent).</li>
+        <li><strong>Google</strong>: Google Analytics, with your cookie consent.</li>
         <li><strong>Cloudflare</strong>: Turnstile, which checks that sign-ups, logins and contact messages come from people rather than bots.</li>
         <li>
           <strong>Open Food Facts and USDA FoodData Central</strong>: when you search for a food or scan a barcode, the search words or barcode
@@ -129,10 +118,14 @@ export default function PrivacyPage() {
       <h2>Your rights and choices</h2>
       <p>Depending on where you live (for example under India&apos;s DPDP Act or the EU and UK GDPR), you have the right to:</p>
       <ul>
-        <li><strong>Access and download</strong> your data: Progress page, Export (CSV or PDF).</li>
+        <li>
+          <strong>Access and download</strong> your data. Progress offers CSV exports for food, weight and measurements and a 30-day
+          nutrition and weight PDF. The CSVs include up to 50,000 food entries and up to 400 entries each for weight and measurements.
+          Use the contact details below to request other account data.
+        </li>
         <li><strong>Correct</strong> it: edit your profile, targets and entries in the app.</li>
         <li><strong>Delete</strong> it: delete individual entries, or delete your whole account in Settings.</li>
-        <li><strong>Withdraw consent</strong> for AI features (Settings) or analytics (Cookie settings in the footer).</li>
+        <li><strong>Withdraw consent</strong> for analytics in Cookie settings in the footer, or revoke previous AI consent in Settings.</li>
         <li><strong>Complain</strong> to your data protection authority if you think we got something wrong, though we&apos;d appreciate the chance to fix it first.</li>
       </ul>
       <p>

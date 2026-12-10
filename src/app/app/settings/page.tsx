@@ -7,6 +7,7 @@ import { DeleteAccountForm } from "@/components/app/delete-account-form";
 import { InstallPrompt } from "@/components/pwa/install-prompt";
 import { EnrollTotp } from "@/components/auth/mfa-forms";
 import { getProfile } from "@/lib/data/profile";
+import { aiConfigured } from "@/lib/ai/provider";
 import { requireUser } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Settings | Kalo", robots: { index: false } };
@@ -18,6 +19,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/set
   const turnedOff = (await searchParams).mfa === "off";
   const profile = await getProfile(supabase, user.id);
   const hide = profile?.hide_numbers ?? false;
+  const aiAvailable = aiConfigured();
 
   return (
     <>
@@ -55,23 +57,25 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/set
         )}
       </section>
 
-      <section aria-labelledby="ai-heading" className="card flex flex-col gap-3 p-5 sm:p-6">
-        <h2 id="ai-heading" className="font-display text-xl font-bold">
-          AI features
-        </h2>
-        <p className="text-sm">
-          Meal photos and the coach send your photos and messages to Google&apos;s Gemini AI, which may use them to improve its products.
-          We never send your name or email.
-        </p>
-        {profile?.ai_consent_at ? (
-          <form action={withdrawAiConsent} className="flex flex-wrap items-center gap-3">
-            <span className="badge bg-leaf text-surface">Allowed</span>
-            <button className="btn btn-sm">Turn off AI features</button>
-          </form>
-        ) : (
-          <p className="text-sm text-muted">Off. You&apos;ll be asked before you first use meal photos or the coach.</p>
-        )}
-      </section>
+      {(aiAvailable || profile?.ai_consent_at) && (
+        <section aria-labelledby="ai-heading" className="card flex flex-col gap-3 p-5 sm:p-6">
+          <h2 id="ai-heading" className="font-display text-xl font-bold">
+            AI features
+          </h2>
+          <p className="text-sm">
+            {aiAvailable
+              ? "Meal photo recognition and the coach use Google's Gemini AI. Google may use submitted content to improve its products."
+              : "Meal photo recognition and the coach are disabled during the public beta. You can revoke your previous consent here."}
+          </p>
+          {profile?.ai_consent_at ? (
+            <form action={withdrawAiConsent} className="flex flex-wrap items-center gap-3">
+              <button className="btn btn-sm">Revoke AI consent</button>
+            </form>
+          ) : (
+            <p className="text-sm text-muted">Off. You&apos;ll be asked before you first use meal photos or the coach.</p>
+          )}
+        </section>
+      )}
 
       <section aria-labelledby="numbers-heading" className="card flex flex-col gap-3 p-5 sm:p-6">
         <h2 id="numbers-heading" className="font-display text-xl font-bold">
@@ -102,7 +106,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/set
           Your data
         </h2>
         <p className="text-sm">
-          Download everything you&apos;ve logged as CSV or PDF from{" "}
+          Export food logs, weight and measurements as CSV, or download a 30-day nutrition and weight PDF from{" "}
           <Link href="/app/progress#export" className="link">
             Progress
           </Link>
@@ -119,8 +123,8 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/set
           Delete account
         </h2>
         <p className="text-sm">
-          This permanently deletes your account, food log, weights, measurements, photos, recipes and reviews straight away. Download your data
-          first if you want to keep it.
+          This deletes your account and associated logs, photos, recipes and reviews. Some copies may remain in backups until they expire.
+          Export any available records you want to keep before deleting your account.
         </p>
         <DeleteAccountForm />
       </section>

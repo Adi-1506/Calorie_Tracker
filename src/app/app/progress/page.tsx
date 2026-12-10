@@ -214,7 +214,7 @@ export default async function ProgressPage() {
         <h2 id="export-heading" className="font-display text-lg font-bold">
           Download your data
         </h2>
-        <p className="text-sm text-muted">Spreadsheets of everything you&apos;ve logged, or a 30-day PDF summary to share with a doctor or dietitian.</p>
+        <p className="text-sm text-muted">Download food logs, weight or measurements as CSV, or get a 30-day nutrition and weight summary as a PDF.</p>
         <div className="flex flex-wrap gap-2">
           <a href="/app/export/csv?type=food" className="btn btn-sm" download>
             Food log (CSV)
