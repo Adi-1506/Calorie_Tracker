@@ -1,6 +1,16 @@
-# Kalo
+# Kalo · Calorie and nutrition tracker
 
-A calorie and nutrition tracker that works as a responsive website and an installable mobile app (PWA). Log any food from anywhere: packaged products by barcode, generic foods, your own recipes, or a quick calorie entry. It also includes a dataset of home-style Indian dishes.
+[![CI](https://github.com/Adi-1506/Calorie_Tracker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Adi-1506/Calorie_Tracker/actions/workflows/ci.yml)
+
+[Open Kalo](https://calorie-tracker-sigma-mocha.vercel.app/) · [Local setup](#local-setup) · [Architecture](docs/ARCHITECTURE.md) · [Tests](#scripts)
+
+Kalo is an installable web app for tracking meals and nutrition. Search for a home-style Indian dish, scan a packaged food or build a recipe and log it by serving. Optional photo recognition suggests foods and portions for you to review.
+
+### Inside the app
+
+- [Nutrition calculations](src/lib/nutrition) cover daily targets, weight trends and weekly adjustments.
+- [Food tools](src/lib/food) handle external food searches and recipe parsing.
+- [Database tests](supabase/tests) check row-level access policies in PostgreSQL.
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Supabase (Postgres, Auth, Storage) · Vercel · Kokonut UI / shadcn/ui · Motion
 
@@ -9,16 +19,6 @@ A calorie and nutrition tracker that works as a responsive website and an instal
 - [Security checklist (all 50 items)](docs/SECURITY_CHECKLIST.md)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Incident response and secret rotation](docs/INCIDENT_RESPONSE.md)
-
-## Status
-
-Being built in steps, each as its own pull request:
-
-1. Architecture and database schema
-2. Auth and security
-3. Core tracking features
-4. Marketing pages and SEO
-5. **PWA and testing** ← current
 
 ## Local setup
 
