@@ -49,8 +49,16 @@ function parseServings(yieldValue: unknown): number {
 
 function parseCalories(nutrition: unknown): number | null {
   const raw = nutrition && typeof nutrition === "object" ? (nutrition as Record<string, unknown>).calories : null;
-  const n = Number(String(raw ?? "").match(/\d+(\.\d+)?/)?.[0]);
-  return Number.isFinite(n) && n > 0 && n < 10000 ? Math.round(n) : null;
+  if (typeof raw !== "number" && typeof raw !== "string") return null;
+  const token = String(raw).match(/[-+]?\d+(?:[., \u00a0\u202f]\d+)*/)?.[0];
+  if (!token) return null;
+  // Treat comma groups of three as thousands in English nutrition labels.
+  const compact = token.replace(/[ \u00a0\u202f]/g, "");
+  const normalized = /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(compact)
+    ? compact.replace(/,/g, "")
+    : compact.replace(",", ".");
+  const rounded = Math.round(Number(normalized));
+  return rounded > 0 && rounded < 10000 ? rounded : null;
 }
 
 export function parseRecipeHtml(html: string): ParsedRecipe | null {
@@ -83,6 +91,7 @@ export function parseRecipeHtml(html: string): ParsedRecipe | null {
 export function ingredientSearchTerm(line: string): string {
   return line
     .replace(/\(.*?\)/g, " ")
+    .replace(/^(\s*\d+),(\d+)/, "$1.$2")
     .split(",")[0]
     .replace(/^[\d\s.,/½¼¾⅓⅔-]+/, "")
     .replace(/^(cups?|tbsp|tablespoons?|tsp|teaspoons?|g|grams?|kg|ml|l|litres?|liters?|oz|ounces?|lbs?|pounds?|pinch|handful|cloves?|pieces?|large|medium|small|of)\b\.?\s*/gi, "")

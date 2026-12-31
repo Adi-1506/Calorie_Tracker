@@ -53,3 +53,22 @@ describe("entity decoding", () => {
     expect(parseRecipeHtml(html)?.name).toBe('Mac &amp; cheese "classic"');
   });
 });
+
+describe("formatted recipe quantities", () => {
+  it.each([
+    ["1,250 kcal", 1250],
+    ["1 250 calories", 1250],
+    ["320,7 kcal", 321],
+    ["1,234.5 kcal", 1235],
+    ["10,000 kcal", null],
+    ["-30 kcal", null],
+    [420, 420],
+  ])("parses %s without losing digits", (calories, expected) => {
+    const recipe = parseRecipeHtml(page({ "@type": "Recipe", name: "Pie", nutrition: { calories } }));
+    expect(recipe?.caloriesPerServing).toBe(expected);
+  });
+
+  it("keeps the ingredient after a decimal comma", () => {
+    expect(ingredientSearchTerm("1,5 cups rice, washed")).toBe("rice");
+  });
+});
